@@ -1,0 +1,18 @@
+name: APPSC Update Monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check APPSC website
+        run: |
+          echo "APPSC monitoring workflow started"
+          curl -L --fail --max-time 30 https://psc.ap.gov.in/ -o appsc-home.html
+          echo "APPSC website checked successfully"
+          wc -c appsc-home.html
